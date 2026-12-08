@@ -2,11 +2,7 @@
 
 <p align="center"><strong>Cheque intelligence for mobile deposits</strong><br>Built by SplitIn Tech</p>
 
-<p align="center">
-  Photograph both sides of a cheque, review the details it extracted, and follow the deposit from confirmation to receipt.
-</p>
-
-## Watch the mobile demo
+<p align="center">Photograph a cheque, check what the app read, and track what happens after you submit it.</p>
 
 <p align="center">
   <a href="https://github.com/splitintech/barryallen-showcase/releases/download/mobile-demo-v0.1.2/barryallen-mobile-demo.mp4">
@@ -15,24 +11,50 @@
   </a>
 </p>
 
-[Play the full-resolution demo (MP4)](https://github.com/splitintech/barryallen-showcase/releases/download/mobile-demo-v0.1.2/barryallen-mobile-demo.mp4) · [Demo release](https://github.com/splitintech/barryallen-showcase/releases/tag/mobile-demo-v0.1.2)
+<p align="center">
+  <a href="https://github.com/splitintech/barryallen-showcase/releases/download/mobile-demo-v0.1.2/barryallen-mobile-demo.mp4">Watch the 27-second mobile demo</a> ·
+  <a href="#tech-stack">Explore the tech stack</a> ·
+  <a href="#how-an-app-integrates-it">See how it integrates</a>
+</p>
 
-Recorded in Playwright at a **390 × 844** mobile viewport. The raspberry-and-plum Prism interface follows a practice US-dollar cheque through simulated bank processing. Use the raised Scan button to open capture and History to find a previous receipt.
+Recorded in Playwright at **390 × 844**. The raspberry-and-plum Prism interface follows a practice **$500.00** US-dollar cheque through simulated bank processing. [Demo release](https://github.com/splitintech/barryallen-showcase/releases/tag/mobile-demo-v0.1.2)
 
-## From cheque to receipt
+## What problem does it solve?
 
-| Step | What you can see |
+When you deposit a cheque by phone, a cropped photo or unreadable detail can leave you guessing what to fix. After you submit it, you also need to know whether the request was saved, whether the bank has processed it, and when you can use the funds.
+
+BarryAllen puts those steps into one flow inside the app where you already signed in. It tells you which side needs attention, shows the details worth double-checking, and gives you a receipt you can reopen later.
+
+| Step | What you can do |
 | --- | --- |
-| **Capture** | Add the front and back. The capture flow tracks each side separately so you can replace one image. |
-| **Review** | Inspect the cheque, see the extracted details and verification status, then re-enter the amount and confirm. |
-| **Track** | Get a receipt with a reference and find the deposit again in history. The receipt records your request. Funds availability is a separate status. |
+| **Capture** | Use the raised **Scan** button. The front and back are tracked separately so you can replace the affected photo. |
+| **Review** | Inspect the extracted details and see which checks are matched or still need attention. Re-enter the amount before you confirm. |
+| **Confirm** | Submit the request and get a receipt with a reference you can use if you need help. |
+| **Track** | Reopen the deposit in **History** and see bank updates. A receipt means the request was recorded. The funds status tells you about a hold, availability, or a return. |
 
-BarryAllen is designed to make uncertainty visible. If a detail needs review, the app can show which part of the cheque needs attention and what happens next.
+## Tech stack
+
+| Layer | Technology | What it does |
+| --- | --- | --- |
+| **Mobile experience** | React and TypeScript on mobile web, with React Native and Expo for iOS and Android | Runs the Prism capture, review, receipt and history screens. |
+| **API and background jobs** | Rust, Axum and Tokio | Handles deposit requests and runs the work that can continue after you close the app. |
+| **Cheque recognition** | Python, Pillow, NumPy and Tesseract | Checks image quality, straightens the cheque photo and reads visible text using optical character recognition. |
+| **Deposits and ledger** | PostgreSQL | Stores deposit records and receipt references, coordinates retries and records accounting events. |
+| **App integration** | TypeScript SDK, OpenAPI and signed webhooks | Gives host apps a typed way to start a deposit flow and receive status updates. |
+| **Local testing and demo** | Docker Compose and Playwright | Runs the simulated workflow and records the mobile interface you see above. |
+
+Recognition turns the two photos into information the customer can review. The engine then applies the deposit policy and checks signed verification results when required. A separate settlement workflow follows provider updates, so the app can report funds availability as the bank state changes.
+
+## How an app integrates it
+
+1. **Use the app’s existing sign-in.** The host backend establishes who the customer is and which account they can use.
+2. **Open the deposit feature.** The app embeds Prism Web or Prism Native, or uses the typed client with its own interface. The host keeps its customer database and the engine keeps its deposit records.
+3. **Show status in the host app.** Signed updates let the app show the latest bank and funds status alongside the customer’s other activity.
 
 ## Why BarryAllen?
 
-In *Catch Me If You Can*, Frank Abagnale uses the alias **Barry Allen**, the civilian name of The Flash. Carl Hanratty eventually recognizes it. It’s a fitting reference for a cheque project built around a simple question. What does the evidence actually tell us? [The Henry Ford’s account of the film reference](https://www.thehenryford.org/documents/default-source/default-document-library/june-dec18mag_.pdf#page=36)
+In *Catch Me If You Can*, Frank Abagnale uses the alias **Barry Allen**. Carl Hanratty recognizes the name as The Flash’s alter ego. For a cheque engine, the reference fits the moment when a detail is checked against something independent and starts to tell you more. [The Henry Ford on the film reference](https://www.thehenryford.org/documents/default-source/default-document-library/june-dec18mag_.pdf#page=36)
 
 ## Project status
 
-This is the public product overview and mobile demo. The implementation is maintained privately by SplitIn Tech. The demo shows a simulated deposit workflow. Live bank deposits require separate provider approval and qualification.
+This public repository contains the product overview and Playwright demo. SplitIn Tech maintains the implementation privately. The demo uses practice data, and live deposits require bank partner approval, security and operations reviews, and qualification on the approved bank and device paths.
