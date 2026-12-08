@@ -9,15 +9,15 @@
 ## Watch the mobile demo
 
 <p align="center">
-  <a href="https://github.com/splitintech/barryallen-showcase/releases/download/mobile-demo-v0.1.1/barryallen-mobile-demo.mp4">
-    <img src="https://github.com/splitintech/barryallen-showcase/releases/download/mobile-demo-v0.1.1/barryallen-mobile-preview.webp"
+  <a href="https://github.com/splitintech/barryallen-showcase/releases/download/mobile-demo-v0.1.2/barryallen-mobile-demo.mp4">
+    <img src="https://github.com/splitintech/barryallen-showcase/releases/download/mobile-demo-v0.1.2/barryallen-mobile-preview.webp"
       width="860" alt="Animated walkthrough of BarryAllen’s mobile cheque capture, verification, confirmation, receipt and history.">
   </a>
 </p>
 
-[Play the full-resolution demo (MP4)](https://github.com/splitintech/barryallen-showcase/releases/download/mobile-demo-v0.1.1/barryallen-mobile-demo.mp4) · [Demo release](https://github.com/splitintech/barryallen-showcase/releases/tag/mobile-demo-v0.1.1)
+[Play the full-resolution demo (MP4)](https://github.com/splitintech/barryallen-showcase/releases/download/mobile-demo-v0.1.2/barryallen-mobile-demo.mp4) · [Demo release](https://github.com/splitintech/barryallen-showcase/releases/tag/mobile-demo-v0.1.2)
 
-Recorded in Playwright at a **390 × 844** mobile viewport using the Prism web interface, a synthetic US-dollar cheque, and simulated bank processing.
+Recorded in Playwright at a **390 × 844** mobile viewport. The raspberry-and-plum Prism interface follows a practice US-dollar cheque through simulated bank processing. Use the raised Scan button to open capture and History to find a previous receipt.
 
 ## From cheque to receipt
 
