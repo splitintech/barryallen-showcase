@@ -19,6 +19,22 @@
 
 Recorded in Playwright at **390 × 844**. The raspberry-and-plum Prism interface follows a practice **$500.00** US-dollar cheque through simulated bank processing. [Demo release](https://github.com/splitintech/barryallen-showcase/releases/tag/mobile-demo-v0.1.2)
 
+**Follow one practice cheque from the camera to its history entry.**
+
+![A frame from the BarryAllen mobile demo with cheque review details and correction options](docs/screenshots/overview.png)
+
+*Still from the linked mobile walkthrough. All cheque and processing details are simulated.*
+
+[Watch the demo](https://github.com/splitintech/barryallen-showcase/releases/tag/mobile-demo-v0.1.2) · [Integration overview](#how-an-app-integrates-it) · [Project status](#project-status)
+
+## What to look for in the walkthrough
+
+- **As a customer**, follow the separate front and back captures. Find where you can replace one image without starting the entire deposit again.
+- **As a designer**, pause on review. Compare the extracted details, the amount confirmation step and the options offered when something looks wrong.
+- **As a product team**, follow the receipt into history. Look for the difference between the app recording a request, the bank processing it and the customer seeing the funds status.
+
+This repository is the public showcase. You can review the flow without an account, a real cheque or a local build. The recording demonstrates the interaction design. It provides no live deposit endpoint.
+
 ## What problem does it solve?
 
 When you deposit a cheque by phone, a cropped photo or unreadable detail can leave you guessing what to fix. After you submit it, you also need to know whether the request was saved, whether the bank has processed it, and when you can use the funds.
