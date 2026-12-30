@@ -42,7 +42,8 @@ jobs:
           "$RUNNER_TEMP/showcase-tools/bin/python" scripts/check_playback.py "$RUNNER_TEMP/showcase" --chrome "$(command -v google-chrome)"
 
   mobile-safari:
-    runs-on: macos-15
+    # Both standard pools boot an iPhone simulator and run the same Safari checks.
+    runs-on: ${{ github.run_attempt == '1' && 'macos-15-intel' || 'macos-15' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
