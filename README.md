@@ -12,12 +12,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/splitintech/barryallen-showcase/releases/download/mobile-demo-v0.1.2/barryallen-mobile-demo.mp4">Watch the 27-second mobile demo</a> ·
+  <a href="https://github.com/splitintech/barryallen-showcase/releases/download/mobile-demo-v0.1.2/barryallen-mobile-demo.mp4">Download the 27-second mobile walkthrough (MP4)</a> ·
   <a href="#tech-stack">Explore the tech stack</a> ·
   <a href="#how-an-app-integrates-it">See how it integrates</a>
 </p>
 
-Recorded in Playwright at **390 × 844**. The raspberry-and-plum Prism interface follows a practice **$500.00** US-dollar cheque through simulated bank processing. [Demo release](https://github.com/splitintech/barryallen-showcase/releases/tag/mobile-demo-v0.1.2)
+Recorded in Playwright at **390 × 844**. The raspberry-and-plum Prism interface follows a practice **$500.00** US-dollar cheque through simulated bank processing. Open the downloaded MP4 in your browser or video player. The animated preview and MP4 come from the same [mobile-demo-v0.1.2 release](https://github.com/splitintech/barryallen-showcase/releases/tag/mobile-demo-v0.1.2).
 
 **Follow one practice cheque from the camera to its history entry.**
 
@@ -25,7 +25,7 @@ Recorded in Playwright at **390 × 844**. The raspberry-and-plum Prism interface
 
 *Still from the linked mobile walkthrough. All cheque and processing details are simulated.*
 
-[Watch the demo](https://github.com/splitintech/barryallen-showcase/releases/tag/mobile-demo-v0.1.2) · [Integration overview](#how-an-app-integrates-it) · [Project status](#project-status)
+[Play the separate 36-second engineering overview](https://www.splitin.net/engineering/open-internal-tools/barryallen#start) · [Integration overview](#how-an-app-integrates-it) · [Project status](#project-status)
 
 ## What to look for in the walkthrough
 
@@ -45,8 +45,8 @@ BarryAllen puts those steps into one flow inside the app where you already signe
 | --- | --- |
 | **Capture** | Use the raised **Scan** button. The front and back are tracked separately so you can replace the affected photo. |
 | **Review** | Inspect the extracted details and see which checks are matched or still need attention. Re-enter the amount before you confirm. |
-| **Confirm** | Submit the request and get a receipt with a reference you can use if you need help. |
-| **Track** | Reopen the deposit in **History** and see bank updates. A receipt means the request was recorded. The funds status tells you about a hold, availability, or a return. |
+| **Confirm** | Submit the practice request and reopen its simulated receipt. Its reference identifies the request recorded in the demo. |
+| **Track** | Follow the simulated hold and status change in **History**. In a bank integration, the institution supplies the processing decision and funds-availability updates. |
 
 ## Tech stack
 
@@ -62,6 +62,8 @@ BarryAllen puts those steps into one flow inside the app where you already signe
 Recognition turns the two photos into information the customer can review. The engine then applies the deposit policy and checks signed verification results when required. A separate settlement workflow follows provider updates, so the app can report funds availability as the bank state changes.
 
 ## How an app integrates it
+
+These steps describe the private integration. Teams evaluating an authorised pilot can request access through [SplitIn’s contact form](https://www.splitin.net/contact#contact-form). Include your organisation and intended use. Keep cheque photos, account numbers and credentials out of the enquiry.
 
 1. **Use the app’s existing sign-in.** The host backend establishes who the customer is and which account they can use.
 2. **Open the deposit feature.** The app embeds Prism Web or Prism Native, or uses the typed client with its own interface. The host keeps its customer database and the engine keeps its deposit records.
