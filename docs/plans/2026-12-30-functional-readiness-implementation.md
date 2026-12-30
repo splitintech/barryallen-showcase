@@ -52,3 +52,14 @@ Restore the previous known-working poster/video links if a replacement is unavai
 ## Source and test references
 
 - [README.md](https://github.com/splitintech/barryallen-showcase/blob/a918d1b7b8dabe72b86aeacce971d061485640a3/README.md)
+
+## Implementation results, 30 December 2026
+
+| Plan step | Result |
+| --- | --- |
+| 1. Check the public journey | Signed-out HTTP requests reached the repository, tagged release and both downloads. The current MP4 is 597,529 bytes and the WebP is 263,560 bytes. Both matched GitHub’s SHA-256 release digests. GitHub serves the MP4 as an attachment. The README now identifies the download and links the separately hosted 36-second engineering film. |
+| 2. Exercise playback | The 26.57-second H.264 mobile walkthrough contains one 1040 × 920 video stream. The animated poster is 832 × 736 with 69 frames. Desktop Chrome 159 played the release through its final frame. The hosted check plays the same validated file in Safari on an iPhone simulator. Device hardware and camera capture have separate operator acceptance. |
+| 3. Explain the integration boundary | The receipt and history captions identify the simulated request, the institution’s decision and funds availability. An evaluating team can reach the public SplitIn contact form to request private integration access. |
+| 4. Retain a repeatable check | The [release workflow](../../.github/workflows/showcase.yml) validates README links and anonymous downloads, decodes media, and exercises playback on desktop and mobile. The previous `mobile-demo-v0.1.1` MP4 and WebP were still publicly retrievable with verified digests. |
+
+To repeat the signed-out check, run `python3 scripts/check_release.py --published --also-check-tag mobile-demo-v0.1.1 --output /tmp/barryallen-showcase-media` from the checkout. Use a new output directory for each candidate. The workflow records browser identity, decoded dimensions and sampled presentation times at the start, middle and end.

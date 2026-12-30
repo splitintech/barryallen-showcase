@@ -1,0 +1,56 @@
+name: Public showcase release
+on:
+  pull_request:
+    paths:
+      - 'README.md'
+      - 'scripts/check_release.py'
+      - 'scripts/check_playback.py'
+      - '.github/workflows/showcase.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'scripts/check_release.py'
+      - 'scripts/check_playback.py'
+      - '.github/workflows/showcase.yml'
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  signed-out-download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the README and download the published assets without credentials
+        if: github.event_name != 'release'
+        run: python3 scripts/check_release.py --output "$RUNNER_TEMP/showcase"
+      - name: Check the README and the changed release
+        if: github.event_name == 'release'
+        env:
+          DEMO_TAG: ${{ github.event.release.tag_name }}
+        run: python3 scripts/check_release.py --output "$RUNNER_TEMP/showcase" --also-check-tag "$DEMO_TAG"
+      - name: Play the downloaded mobile walkthrough in desktop Chrome
+        run: |
+          python3 -m venv "$RUNNER_TEMP/showcase-tools"
+          "$RUNNER_TEMP/showcase-tools/bin/pip" install playwright==1.58.0
+          "$RUNNER_TEMP/showcase-tools/bin/python" scripts/check_playback.py "$RUNNER_TEMP/showcase" --chrome "$(command -v google-chrome)"
+
+  mobile-safari:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_release.py --output "$RUNNER_TEMP/showcase"
+      - name: Play the verified release through Safari on a booted iPhone simulator
+        run: |
+          device=$(xcrun simctl list devices available -j | jq -er '[.devices | to_entries[] | select(.key | contains("SimRuntime.iOS-")) | .value[] | select(.isAvailable and (.name | startswith("iPhone")))] | first | .udid')
+          xcrun simctl bootstatus "$device" -b
+          python3 scripts/check_playback.py "$RUNNER_TEMP/showcase" --simulator "$device"
